@@ -1,0 +1,64 @@
+# JARVIS runtime dependencies. Target runtime: Python 3.12.x
+# Training/export tooling (TensorFlow, datasets, optimum, nlpaug, ...) lives in
+# requirements-train.txt and is NOT needed to run the assistant.
+#
+# Default install uses CPU PyTorch from PyPI.
+# For CUDA 11.8, reinstall both packages with:
+#   python -m pip install --upgrade torch==2.3.0+cu118 torchvision==0.18.0+cu118 --index-url https://download.pytorch.org/whl/cu118
+
+# Build / packaging (pin setuptools <71 so pkg_resources stays available for ctranslate2)
+setuptools<71
+
+# Core ML/DL (runtime inference)
+scikit-learn==1.7.2
+transformers==4.41.2
+onnxruntime-gpu==1.18.0
+sentence-transformers==3.0.1
+torch==2.3.0
+torchvision==0.18.0
+
+# NLP
+spacy==3.7.5
+
+# Speech
+faster-whisper==1.0.3
+ctranslate2==4.5.0
+openwakeword==0.6.0
+kokoro==0.8.4
+sounddevice==0.4.7
+soundfile==0.12.1
+edge-tts==7.2.3
+
+# LLM
+litert-lm-api==0.15.0
+
+# Vision
+opencv-python==4.10.0.84
+Pillow>=10.0.0
+
+# System Control
+# Windows-only backends; on Linux the pactl/brightnessctl/nmcli backend is used instead
+# (see platform_adapters/ and the Linux setup section of README.md).
+pycaw==20240210; sys_platform == "win32"
+comtypes==1.4.4; sys_platform == "win32"
+screen-brightness-control==0.22.1; sys_platform == "win32"
+pygetwindow==0.0.9; sys_platform == "win32"
+psutil==5.9.8
+GPUtil==1.4.0
+pyautogui==0.9.54
+pygame==2.5.2
+
+# Memory
+chromadb==0.5.3
+
+# UI
+PyQt6==6.7.0
+PyQt6-Qt6==6.7.0
+
+# Utils
+numpy==1.26.4
+pandas==2.2.2
+joblib==1.4.2
+tqdm==4.66.4
+python-dotenv==1.0.1
+huggingface_hub==0.23.4
